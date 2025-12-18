@@ -1,5 +1,6 @@
 ﻿using Best_Practices.Infraestructure.Factories;
 using Best_Practices.Infraestructure.Singletons;
+using Best_Practices.ModelBuilders;
 using Best_Practices.Models;
 using Best_Practices.Repositories;
 using Microsoft.AspNetCore.Mvc;
@@ -102,6 +103,19 @@ namespace Best_Practices.Controllers
             }
            
            
+        }
+
+        [HttpGet]
+        public IActionResult AddEscape()
+        {
+            var builder = new CarBuilder()
+                .SetModel("Escape")
+                .SetColor("Red")
+                .SetBrand("Ford");
+
+            var vehicle = builder.Build();
+            _vehicleRepository.AddVehicle(vehicle);
+            return Redirect("/");
         }
 
 

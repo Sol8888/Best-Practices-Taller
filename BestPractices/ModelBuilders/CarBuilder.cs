@@ -11,6 +11,8 @@ namespace Best_Practices.ModelBuilders
         public string Brand = "Ford";
         public string Model = "Mustang";
         public string Color = "Red";
+        public int Year = DateTime.Now.Year;
+        public double FuelLimit = 10;
 
         public CarBuilder SetBrand(string brand)
         {
@@ -29,10 +31,31 @@ namespace Best_Practices.ModelBuilders
             Color = color;
             return this;
         }
-        
+
+        public CarBuilder SetYear(int year)
+        {
+            Year = year;
+            return this;
+        }
+
+        public CarBuilder SetFuelLimit(double limit)
+        {
+            FuelLimit = limit;
+            return this;
+        }
+
         public Car Build()
         {
-            return new Car(Color, Brand, Model);
+            var car = new Car(Color, Brand, Model)
+            {
+                FuelLimit = FuelLimit,
+                Year = Year
+            };
+
+            
+            return car;
         }
+
+
     }
 }
